@@ -7,6 +7,7 @@ import {
   venueCapacityLabel,
   venueDisplayName,
   venueProgramKey,
+  venueQualificationLabel,
 } from './venueFilters.js'
 
 const props = defineProps({
@@ -39,6 +40,7 @@ const chipStyle = computed(() => ({
   '--chip-color': OFFER_COLORS[programKey.value] || OFFER_COLORS.other,
 }))
 const capacity = computed(() => venueCapacityLabel(props.venue, t))
+const qualification = computed(() => venueQualificationLabel(props.venue, t, locale.value))
 const countryCode = computed(() => String(props.venue.country || '').toUpperCase())
 </script>
 
@@ -63,6 +65,7 @@ const countryCode = computed(() => String(props.venue.country || '').toUpperCase
       <span class="venue-row__meta">
         <span v-if="showCountry && countryCode" class="venue-row__code">{{ countryCode }}</span>
         <span v-if="capacity">{{ capacity }}</span>
+        <span v-if="qualification">{{ qualification }}</span>
         <span v-if="venue.program === 'future5'">{{ t('venues.futureTrack5') }}</span>
       </span>
       <span

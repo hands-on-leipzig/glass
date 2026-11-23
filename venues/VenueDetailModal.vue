@@ -11,6 +11,7 @@ import {
   venueComments,
   venueDisplayName,
   venueProgramKey,
+  venueQualificationLabel,
 } from './venueFilters.js'
 
 const props = defineProps({
@@ -41,6 +42,10 @@ const programChipStyle = computed(() => ({
 
 const capacityText = computed(() =>
     props.venue ? venueCapacityLabel(props.venue, t) : '',
+)
+
+const qualificationText = computed(() =>
+    props.venue ? venueQualificationLabel(props.venue, t, locale.value) : '',
 )
 
 const contacts = computed(() => {
@@ -123,6 +128,10 @@ useModalDismiss(() => props.show, {
               <p v-if="capacityText" class="venue-detail-meta">
                 <i aria-hidden="true" class="bi bi-people"/>
                 {{ capacityText }}
+              </p>
+              <p v-if="qualificationText" class="venue-detail-meta">
+                <i aria-hidden="true" class="bi bi-trophy"/>
+                {{ qualificationText }}
               </p>
 
               <slot name="extra" :venue="venue" />

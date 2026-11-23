@@ -88,6 +88,22 @@ export function venueCapacityLabel(venue, t) {
 }
 
 /**
+ * How many teams advance and to which parent competition (`qualiSpots`, `qualifiesTo`).
+ *
+ * @param {object} venue
+ * @param {Function} t vue-i18n `t` (named values + plural count)
+ * @param {string} locale
+ */
+export function venueQualificationLabel(venue, t, locale) {
+  const spots = Number(venue?.qualiSpots) || 0
+  const event = venue?.qualifiesTo ? venueDisplayName(venue.qualifiesTo, locale).trim() : ''
+  if (spots > 0 && event) return t('venues.qualiSpotsTo', { count: spots, event }, spots)
+  if (spots > 0) return t('venues.qualiSpots', { count: spots }, spots)
+  if (event) return t('venues.qualifiesTo', { event })
+  return ''
+}
+
+/**
  * @param {string} isoDate YYYY-MM-DD
  * @param {string} locale
  */
