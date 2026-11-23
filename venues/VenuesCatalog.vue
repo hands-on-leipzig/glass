@@ -237,7 +237,7 @@ function onMapVenueSelect(venue) {
     </p>
 
     <div v-if="filteredVenues.length" class="venues-list liquid-surface liquid-surface--radius-lg">
-      <div class="venues-list-head" :style="{ top: `${searchBarHeight}px` }">
+      <div class="venues-list-head" :style="{ top: `calc(var(--venues-sticky-top, 0px) + ${searchBarHeight}px)` }">
         <button
           type="button"
           class="venues-col-btn venues-col-btn--date"
@@ -328,7 +328,8 @@ function onMapVenueSelect(venue) {
 }
 .venues-search-bar {
   position: sticky;
-  top: 0;
+  /* Hosts with their own sticky bar above the catalog set this to its height. */
+  top: var(--venues-sticky-top, 0px);
   z-index: 3;
   padding-bottom: 1rem;
   /* Same opaque "strong" sticky-bar treatment used for the app shell's own sticky header/

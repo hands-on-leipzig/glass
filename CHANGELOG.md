@@ -9,6 +9,11 @@ Brand spelling: *FIRST* (italic, all caps) LEGO League.
 - `@hands-on/glass/brand-text` (`BrandText`): renders `text` with every "first lego league" (any casing) as `<i>FIRST</i> LEGO League`
 - `@hands-on/glass/brand`: `splitFllBrand(text)` segments, `normalizeFllBrand(text)` for plain attributes (alt, title)
 
+Venue pages with their own sticky bar (JOIN: event-type switch with back button).
+
+- `PublicEventFrame` `bar` (default `true`): `false` hides the built-in back/title bar
+- `VenuesCatalog`: search bar and column-header row stick below `--venues-sticky-top` (default `0px`) instead of the very top
+
 Venue catalog keeps its state and rows open in a new tab. Search box. Sortable "Datum" / "Name" column headers replace the grouping-mode buttons.
 
 - `VenuesCatalog` `stateKey`: filters, sort and scroll position survive leaving and returning (sessionStorage)

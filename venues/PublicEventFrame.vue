@@ -15,6 +15,8 @@ const props = defineProps({
   ssoToken: { type: [String, Function], default: '' },
   /** Flip true when SSO is ready (HERO silent check finishes after the iframe loads). */
   ssoReady: { type: Boolean, default: false },
+  /** Off when the host page has its own back button. */
+  bar: { type: Boolean, default: true },
 })
 
 const emit = defineEmits(['back'])
@@ -67,7 +69,7 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
 
 <template>
   <div class="public-event-frame">
-    <header class="public-event-frame__bar">
+    <header v-if="bar" class="public-event-frame__bar">
       <button type="button" class="public-event-frame__back" @click="emit('back')">
         <i class="bi bi-arrow-left" aria-hidden="true" />
         {{ t('venues.backToOverview') }}
