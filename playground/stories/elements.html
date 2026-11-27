@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elemente — Glass Stories</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import 'bootstrap-icons/font/bootstrap-icons.css'
+    import '../../styles/content.css'
+    import '../../styles/index.css'
+    import '../src/story-chrome.css'
+    import { createApp } from 'vue'
+    import { initTheme } from '../../theme/index.js'
+    import ElementsStory from '../src/ElementsStory.vue'
+
+    initTheme()
+    createApp(ElementsStory).mount('#app')
+  </script>
+</body>
+</html>

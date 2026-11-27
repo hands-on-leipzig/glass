@@ -25,6 +25,7 @@
     "./styles/sidebar-footer.css": "./styles/sidebar-footer.css",
     "./styles/page-tabs.css": "./styles/page-tabs.css",
     "./styles/segment.css": "./styles/segment.css",
+    "./styles/content.css": "./styles/content.css",
     "./styles/button.css": "./styles/button.css",
     "./theme": "./theme/index.js",
     "./app-shell": "./components/AppShell.vue",

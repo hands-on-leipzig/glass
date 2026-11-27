@@ -2,11 +2,20 @@
 
 ## Unreleased
 
+Content patterns move from FLOW into Glass, unchanged look. New story page **Elemente** shows them next to page tabs, fields and brand text.
+
+- `styles/content.css` (`@hands-on/glass/styles/content.css`): `.glass-card` (+ `__title`, `__heading`), `.glass-stack-card`, `.glass-surface(-lg)`, `.glass-chip`, `.glass-row-item`, `.glass-list`, `.glass-table-row--*`, `.glass-settings-*`, `.glass-panel-header`, `.glass-alert-warning` / `-error`, `.glass-scrim`, `.glass-modal(-lg, -header, -footer)`, `.glass-dropdown`, `.glass-program-pill`, `.glass-dropzone`
+- Not in `styles.css`: import it before the app's own CSS so app rules keep winning at the same specificity
+- `.glass-filter-chip` (from FLOW's Helfer:innen filters): toggle a filter or pick one option; `--active`, `__logo`, `__icon`, `__label`, `__count`, `__dot`
+- `.glass-sidebar__item--disabled` like `:disabled`, slightly greyed
+- Page tab labels keep the tab's weight (base.css had reset the inner `<span>` to normal)
+- `PageTabs` tab `dot` / `dotTitle`: red attention dot after the label; `count`: small number badge (hidden at 0)
+- **Breaking:** CSS-only `.glass-tabs` / `.glass-tab` are gone; use `PageTabs` (the lens needs it)
+
 Page tabs look like the SCORE results switch and the mobile tab bar: a liquid-glass capsule, the selected tab under a lens that springs across the bar, its label in the accent. Folder-style tabs with the orange baseline are gone.
 
-- `PageTabs`, `.glass-page-tabs` / `.glass-page-tab` and legacy `.glass-tabs` / `.glass-tab` keep their class names and props
+- `PageTabs` and `.glass-page-tabs` / `.glass-page-tab` keep their class names and props
 - `PageTabs` `fill`: full width with equal tabs (`.glass-page-tabs--fill`); without it the bar sizes to its tabs and scrolls sideways when it does not fit
-- Plain `.glass-tabs` markup without the component shows the lens on the active tab, without animation
 - `.glass-page-tabs--attached` only adds spacing; `.glass-page-panel` is a standalone card with all four borders
 
 Value switch from FLOW moves into Glass, unchanged look.

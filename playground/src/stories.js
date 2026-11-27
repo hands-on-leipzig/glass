@@ -6,4 +6,10 @@ export const stories = [
     href: '/stories/buttons.html',
     summary: 'Inventar (Heute) und Glass-Standard. Accent, Secondary, Text, Warn, Danger, Icons, Toggles.',
   },
+  {
+    id: 'elements',
+    title: 'Elemente',
+    href: '/stories/elements.html',
+    summary: 'Seiten-Tabs, Filter-Chips, Ja/Nein, Felder, Karten, Listen, Settings, Alerts, Modal, Drag and drop, Marke.',
+  },
 ]

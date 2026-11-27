@@ -22,6 +22,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         buttons: fileURLToPath(new URL('./stories/buttons.html', import.meta.url)),
+        elements: fileURLToPath(new URL('./stories/elements.html', import.meta.url)),
       },
     },
   },

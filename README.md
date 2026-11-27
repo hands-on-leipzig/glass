@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-Opens [http://localhost:6006](http://localhost:6006). The catalog lists stories; **Buttons** is `/stories/buttons.html` (Heute vs Glass-Standard). Edits in `styles/` show up after reload. The playground is not part of the published package.
+Opens [http://localhost:6006](http://localhost:6006). The catalog lists stories: **Buttons** is `/stories/buttons.html` (Heute vs Glass-Standard), **Elemente** is `/stories/elements.html` (everything else: page tabs, filter chips, Ja/Nein switch, fields, cards, lists, settings rows, alerts, modal, dropzone, brand text). Edits in `styles/` and `components/` show up after reload. The playground is not part of the published package. Details, requirements and how to add a story: [`playground/README.md`](playground/README.md).
 
 ## Usage in a Vue + Vite app
 
@@ -99,7 +99,8 @@ Das Script `scripts/copy-fonts.mjs` kopiert nach `./public/font/` relativ zum Ap
 | `styles/liquid-surface.css` | `.liquid-surface`, `.liquid-surface-scope`, controls |
 | `styles/field.css` | `.glass-input`, `.glass-field`, field stacks/rows |
 | `styles/button.css` | `.glass-btn-accent`, `--secondary`, `--text`, `--warn`, `--danger`, `--icon`, `.venues-view-btn` |
-| `styles/page-tabs.css` | Level-3 page tabs (`.glass-page-tabs`, legacy `.glass-tabs`) |
+| `styles/page-tabs.css` | Level-3 page tabs for `PageTabs` (`.glass-page-tabs`) |
+| `styles/content.css` | Content patterns: cards, surfaces, lists, settings rows, alerts, modal, dropdown, dropzone, program pill, info chip, filter chips. **Not in `styles.css`** — import it before the app's own CSS |
 | `styles/segment.css` | Value switch Ja / Nein / ? (`.glass-segment`, `.glass-segment__btn`, `--active`); not for navigation |
 | `styles/index.css` | single import entry |
 

@@ -1,15 +1,14 @@
 /*
  * Level-3 page tabs — liquid-glass capsule; the selected tab sits under a
  * lens that springs across the bar (`PageTabs`, same look as the mobile tab
- * bar). Plain `.glass-tabs` markup without the component gets a static lens.
+ * bar). The lens needs the component; there is no CSS-only variant.
  *
  * `.glass-page-tabs--fill` stretches the bar with equal tabs.
  * `.glass-page-tabs--attached` + `.glass-page-panel` are kept for existing
  * markup; the panel is a standalone card below the tabs.
  */
 
-.glass-page-tabs,
-.glass-tabs {
+.glass-page-tabs {
   --glass-tab-surface: #ffffff;
 
   position: relative;
@@ -35,17 +34,11 @@
   box-shadow: var(--liquid-shadow);
 }
 
-.glass-tabs {
-  margin-bottom: 0.65rem;
-}
-
-.glass-page-tabs::-webkit-scrollbar,
-.glass-tabs::-webkit-scrollbar {
+.glass-page-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.glass-page-tabs::before,
-.glass-tabs::before {
+.glass-page-tabs::before {
   content: "";
   position: absolute;
   z-index: 0;
@@ -72,7 +65,6 @@
 }
 
 .glass-page-tabs__lens-glass,
-.glass-tab--active::before,
 .glass-page-tabs:not(.glass-page-tabs--lens) .glass-page-tab--active::before {
   display: block;
   width: 100%;
@@ -99,7 +91,7 @@
   transition: none;
 }
 
-.glass-tab--active::before,
+/* Until the component has measured, the active tab carries the lens itself. */
 .glass-page-tabs:not(.glass-page-tabs--lens) .glass-page-tab--active::before {
   content: "";
   position: absolute;
@@ -107,8 +99,7 @@
   inset: 0;
 }
 
-.glass-page-tab,
-.glass-tab {
+.glass-page-tab {
   position: relative;
   z-index: 2;
   display: inline-flex;
@@ -141,31 +132,49 @@
   white-space: normal;
 }
 
-.glass-page-tab .bi,
-.glass-tab .bi {
+.glass-page-tab .bi {
   font-size: 1em;
 }
 
+/* base.css resets every element to normal weight; the label follows the tab. */
+.glass-page-tab > span {
+  font-weight: inherit;
+}
+
+.glass-page-tab__count {
+  min-width: 1.2rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--color-bg-muted);
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-page-tab__dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #ef4444;
+}
+
 .glass-page-tab:hover,
-.glass-page-tab:focus-visible,
-.glass-tab:hover,
-.glass-tab:focus-visible {
+.glass-page-tab:focus-visible {
   color: var(--color-text);
   outline: none;
 }
 
 .glass-page-tab--active,
 .glass-page-tab--active:hover,
-.glass-page-tab--active:focus-visible,
-.glass-tab--active,
-.glass-tab--active:hover,
-.glass-tab--active:focus-visible {
+.glass-page-tab--active:focus-visible {
   color: var(--color-accent, #e85d04);
   font-weight: 800;
 }
 
-.glass-page-tab:disabled,
-.glass-tab:disabled {
+.glass-page-tab:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -204,18 +213,15 @@
   overflow: hidden;
 }
 
-html[data-theme='dark'] .glass-page-tabs,
-html[data-theme='dark'] .glass-tabs {
+html[data-theme='dark'] .glass-page-tabs {
   --glass-tab-surface: #1c2430;
 }
 
-html[data-theme='dark'] .glass-page-tabs::before,
-html[data-theme='dark'] .glass-tabs::before {
+html[data-theme='dark'] .glass-page-tabs::before {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 48%);
 }
 
 html[data-theme='dark'] .glass-page-tabs__lens-glass,
-html[data-theme='dark'] .glass-tab--active::before,
 html[data-theme='dark'] .glass-page-tabs:not(.glass-page-tabs--lens) .glass-page-tab--active::before {
   background: color-mix(in srgb, #fff 22%, transparent);
   box-shadow:
