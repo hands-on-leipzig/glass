@@ -11,7 +11,7 @@
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = defineProps({
-  /** @type {{ id: string|number, label: string, icon?: string, disabled?: boolean, active?: boolean, count?: number, dot?: boolean, dotTitle?: string }[]} */
+  /** @type {{ id: string|number, label: string, icon?: string, iconSrc?: string, disabled?: boolean, active?: boolean, count?: number, dot?: boolean, dotTitle?: string }[]} */
   tabs: {
     type: Array,
     required: true,
@@ -153,7 +153,8 @@ onBeforeUnmount(() => {
         :disabled="tab.disabled"
         @click="onSelect(tab)"
     >
-      <i v-if="tab.icon" class="bi" :class="tab.icon" aria-hidden="true"/>
+      <img v-if="tab.iconSrc" :src="tab.iconSrc" alt="" class="glass-page-tab__logo">
+      <i v-else-if="tab.icon" class="bi" :class="tab.icon" aria-hidden="true"/>
       <span>{{ tab.label }}</span>
       <span v-if="tab.count" class="glass-page-tab__count">{{ tab.count }}</span>
       <span v-if="tab.dot" class="glass-page-tab__dot" :title="tab.dotTitle || undefined"/>

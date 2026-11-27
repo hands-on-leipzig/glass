@@ -10,12 +10,13 @@ Content patterns move from FLOW into Glass, unchanged look. New story page **Ele
 - `.glass-sidebar__item--disabled` like `:disabled`, slightly greyed
 - Page tab labels keep the tab's weight (base.css had reset the inner `<span>` to normal)
 - `PageTabs` tab `dot` / `dotTitle`: red attention dot after the label; `count`: small number badge (hidden at 0)
+- `PageTabs` sits centered above the content it switches (`margin: 0 auto`); `fill` still spans the width. Tab `iconSrc`: image logo instead of a Bootstrap icon
 - **Breaking:** CSS-only `.glass-tabs` / `.glass-tab` are gone; use `PageTabs` (the lens needs it)
 
 Page tabs look like the SCORE results switch and the mobile tab bar: a liquid-glass capsule, the selected tab under a lens that springs across the bar, its label in the accent. Folder-style tabs with the orange baseline are gone.
 
 - `PageTabs` and `.glass-page-tabs` / `.glass-page-tab` keep their class names and props
-- `PageTabs` `fill`: full width with equal tabs (`.glass-page-tabs--fill`); without it the bar sizes to its tabs and scrolls sideways when it does not fit
+- `PageTabs` `fill`: full width with equal tabs (`.glass-page-tabs--fill`); without it the bar sizes to its tabs, centered, and scrolls sideways when it does not fit
 - `.glass-page-tabs--attached` only adds spacing; `.glass-page-panel` is a standalone card with all four borders
 
 Value switch from FLOW moves into Glass, unchanged look.

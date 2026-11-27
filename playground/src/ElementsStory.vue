@@ -72,10 +72,10 @@ function toggleTheme() {
 
     <section id="tabs" class="section">
       <h2>Seiten-Tabs <code>PageTabs</code></h2>
-      <p>Dritte Navigationsebene innerhalb einer Seite. Die Linse springt zum gewählten Tab. <code>@hands-on/glass/page-tabs</code>, CSS in <code>page-tabs.css</code>.</p>
+      <p>Dritte Navigationsebene innerhalb einer Seite, immer mittig über dem Inhalt, den sie umschaltet. Die Linse springt zum gewählten Tab. <code>@hands-on/glass/page-tabs</code>, CSS in <code>page-tabs.css</code>.</p>
       <div class="grid">
         <article class="card span-2">
-          <h3>Standard — so breit wie die Tabs</h3>
+          <h3>Standard — mittig, so breit wie die Tabs</h3>
           <PageTabs
             aria-label="Beispiel"
             :tabs="[
@@ -124,14 +124,14 @@ function toggleTheme() {
             ]"
             v-model="roomsTab"
           />
-          <p class="meta">FLOW: Räume.</p>
+          <p class="meta">FLOW: Räume. Mit <code>iconSrc</code> auch Logos, z. B. Teams → Reihenfolge.</p>
         </article>
       </div>
     </section>
 
     <section id="filter-chips" class="section">
       <h2>Filter-Chips <code>.glass-filter-chip</code></h2>
-      <p>Filter ein- und ausschalten oder eine Option wählen (Programm, Status). Mit Logo oder Icon, Anzahl und rotem Punkt für „braucht Aufmerksamkeit“. <code>content.css</code>.</p>
+      <p>Filter ein- und ausschalten oder eine Option wählen (Programm, Status). Mit Logo oder Icon, Anzahl und rotem Punkt für „braucht Aufmerksamkeit“. <code>content.css</code>. Faustregel: Filtert es eine Liste, ist es ein Chip; schaltet es den ganzen Inhalt darunter um, sind es Seiten-Tabs.</p>
       <div class="grid">
         <article class="card span-2">
           <h3>Mehrfach — Filter</h3>
@@ -179,7 +179,7 @@ function toggleTheme() {
               <span v-if="p.dot" class="glass-filter-chip__dot" />
             </button>
           </div>
-          <p class="meta">FLOW: Teams → Reihenfolge, Plan-Vorschau Matchplan.</p>
+          <p class="meta">FLOW: Plan-Vorschau Matchplan.</p>
         </article>
       </div>
     </section>

@@ -12,14 +12,16 @@
   --glass-tab-surface: #ffffff;
 
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: stretch;
-  align-self: flex-start;
+  /* Centered above the content it switches. */
+  align-self: center;
+  width: fit-content;
+  margin: 0 auto;
   flex-shrink: 0;
   gap: 0.2rem;
   max-width: 100%;
   min-height: 3.65rem;
-  margin: 0;
   padding: 0.28rem;
   box-sizing: border-box;
   overflow-x: auto;
@@ -49,7 +51,6 @@
 }
 
 .glass-page-tabs--fill {
-  display: flex;
   align-self: stretch;
   width: 100%;
 }
@@ -134,6 +135,13 @@
 
 .glass-page-tab .bi {
   font-size: 1em;
+}
+
+.glass-page-tab__logo {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 /* base.css resets every element to normal weight; the label follows the tab. */
