@@ -100,6 +100,7 @@ Das Script `scripts/copy-fonts.mjs` kopiert nach `./public/font/` relativ zum Ap
 | `styles/field.css` | `.glass-input`, `.glass-field`, field stacks/rows |
 | `styles/button.css` | `.glass-btn-accent`, `--secondary`, `--text`, `--warn`, `--danger`, `--icon`, `.venues-view-btn` |
 | `styles/page-tabs.css` | Level-3 page tabs (`.glass-page-tabs`, legacy `.glass-tabs`) |
+| `styles/segment.css` | Value switch Ja / Nein / ? (`.glass-segment`, `.glass-segment__btn`, `--active`); not for navigation |
 | `styles/index.css` | single import entry |
 
 ### Buttons
@@ -155,7 +156,7 @@ import GlassInput from '@hands-on/glass/input'
 
 1. **Primary** – sidebar main entries (`AppShell` / `SidebarNavItem`)
 2. **Secondary** – sidebar children / submenus (`SidebarNavItem` `children`)
-3. **Tertiary** – in-page section tabs (`PageTabs` / `.glass-page-tabs`)
+3. **Tertiary** – in-page section tabs (`PageTabs` / `.glass-page-tabs`): liquid-glass capsule, a lens springs to the selected tab (orange label); `fill` stretches it with equal tabs
 
 ```js
 import PageTabs from '@hands-on/glass/page-tabs'

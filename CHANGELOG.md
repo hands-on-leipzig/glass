@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+Page tabs look like the SCORE results switch and the mobile tab bar: a liquid-glass capsule, the selected tab under a lens that springs across the bar, its label in the accent. Folder-style tabs with the orange baseline are gone.
+
+- `PageTabs`, `.glass-page-tabs` / `.glass-page-tab` and legacy `.glass-tabs` / `.glass-tab` keep their class names and props
+- `PageTabs` `fill`: full width with equal tabs (`.glass-page-tabs--fill`); without it the bar sizes to its tabs and scrolls sideways when it does not fit
+- Plain `.glass-tabs` markup without the component shows the lens on the active tab, without animation
+- `.glass-page-tabs--attached` only adds spacing; `.glass-page-panel` is a standalone card with all four borders
+
+Value switch from FLOW moves into Glass, unchanged look.
+
+- `styles/segment.css` (also in `styles.css`): `.glass-segment` with `.glass-segment__btn` and `.glass-segment__btn--active`, for picking a value like Ja / Nein / ?
+- Tabs stay `PageTabs`; use the segment only for values
+
 Venues show how many teams advance and where to.
 
 - `venueFilters.js` `venueQualificationLabel(venue, t, locale)` from `qualiSpots` and `qualifiesTo` (`{ id, name, nameEn }`); apps need `venues.qualiSpotsTo`, `venues.qualiSpots`, `venues.qualifiesTo` (plural forms)

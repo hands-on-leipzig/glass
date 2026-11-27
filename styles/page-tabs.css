@@ -1,291 +1,236 @@
 /*
- * Level-3 document tabs — clearer tab chrome, optional attach-to-panel mode.
+ * Level-3 page tabs — liquid-glass capsule; the selected tab sits under a
+ * lens that springs across the bar (`PageTabs`, same look as the mobile tab
+ * bar). Plain `.glass-tabs` markup without the component gets a static lens.
  *
- * Use `.glass-page-tabs--attached` + `.glass-page-panel` so the orange
- * baseline is also the top edge of the content card.
+ * `.glass-page-tabs--fill` stretches the bar with equal tabs.
+ * `.glass-page-tabs--attached` + `.glass-page-panel` are kept for existing
+ * markup; the panel is a standalone card below the tabs.
  */
 
-.glass-page-tabs {
-  --glass-tab-radius: 12px;
+.glass-page-tabs,
+.glass-tabs {
   --glass-tab-surface: #ffffff;
-  --glass-tab-idle: #dfe4ec;
-  --glass-tab-idle-hover: #edf0f5;
-  --glass-tab-accent: var(--color-accent);
-  --glass-tab-line-width: 2px;
 
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.28rem;
-  padding: 0.2rem 0.15rem var(--glass-tab-line-width);
+  display: inline-flex;
+  align-items: stretch;
+  align-self: flex-start;
+  flex-shrink: 0;
+  gap: 0.2rem;
+  max-width: 100%;
+  min-height: 3.65rem;
   margin: 0;
-  border: none;
-  background: transparent;
+  padding: 0.28rem;
+  box-sizing: border-box;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  border: 1px solid var(--liquid-border);
+  border-radius: 1.85rem;
+  background: var(--liquid-tile-bg);
+  backdrop-filter: blur(var(--liquid-blur)) saturate(var(--liquid-saturate));
+  -webkit-backdrop-filter: blur(var(--liquid-blur)) saturate(var(--liquid-saturate));
+  box-shadow: var(--liquid-shadow);
 }
 
-.glass-page-tabs::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--glass-tab-line-width);
-  background: var(--glass-tab-accent);
-  z-index: 0;
-  pointer-events: none;
+.glass-tabs {
+  margin-bottom: 0.65rem;
 }
 
-.glass-page-tabs::-webkit-scrollbar {
+.glass-page-tabs::-webkit-scrollbar,
+.glass-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.glass-page-tab {
-  position: relative;
+.glass-page-tabs::before,
+.glass-tabs::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 34%, transparent 58%);
+}
+
+.glass-page-tabs--fill {
+  display: flex;
+  align-self: stretch;
+  width: 100%;
+}
+
+.glass-page-tabs__lens {
+  position: absolute;
   z-index: 1;
+  top: 0;
+  left: 0;
+  border-radius: 1.5rem;
+  pointer-events: none;
+  transition: transform 0.62s cubic-bezier(0.22, 1.45, 0.36, 1);
+}
+
+.glass-page-tabs__lens-glass,
+.glass-tab--active::before,
+.glass-page-tabs:not(.glass-page-tabs--lens) .glass-page-tab--active::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-bg, #fff) 88%, transparent);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+    0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+.glass-page-tabs__lens-glass {
+  transform: scaleX(1) scaleY(1);
+  transition: transform 0.5s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.glass-page-tabs__lens.is-swoosh .glass-page-tabs__lens-glass {
+  transform: scaleX(1.22) scaleY(0.9);
+}
+
+.glass-page-tabs__lens.is-instant,
+.glass-page-tabs__lens.is-instant .glass-page-tabs__lens-glass {
+  transition: none;
+}
+
+.glass-tab--active::before,
+.glass-page-tabs:not(.glass-page-tabs--lens) .glass-page-tab--active::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.glass-page-tab,
+.glass-tab {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   flex: 0 0 auto;
-  min-height: 2.45rem;
+  min-width: 0;
+  min-height: 3rem;
   margin: 0;
-  padding: 0.55rem 1.2rem 0.55rem;
-  border: var(--glass-tab-line-width) solid color-mix(in srgb, var(--color-border-strong) 55%, transparent);
-  border-bottom: none;
-  border-radius: var(--glass-tab-radius) var(--glass-tab-radius) 0 0;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 55%),
-    var(--glass-tab-idle);
+  padding: 0.45rem 1.1rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: transparent;
   color: var(--color-text-muted);
-  font-family: inherit;
-  font-size: var(--text-sm, 0.875rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
-    0 1px 2px rgba(15, 23, 42, 0.04);
-  transform: translateY(3px);
-  transition:
-    color 0.14s ease,
-    background 0.14s ease,
-    border-color 0.14s ease,
-    box-shadow 0.14s ease,
-    transform 0.12s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.glass-page-tab .bi {
+.glass-page-tabs--fill .glass-page-tab {
+  flex: 1 1 0;
+  padding: 0.45rem 0.55rem;
+  white-space: normal;
+}
+
+.glass-page-tab .bi,
+.glass-tab .bi {
   font-size: 1em;
-  opacity: 0.8;
 }
 
-.glass-page-tab:hover:not(:disabled):not(.glass-page-tab--active) {
+.glass-page-tab:hover,
+.glass-page-tab:focus-visible,
+.glass-tab:hover,
+.glass-tab:focus-visible {
   color: var(--color-text);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%),
-    var(--glass-tab-idle-hover);
-  transform: translateY(2px);
+  outline: none;
 }
 
-.glass-page-tab:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
-  outline-offset: 2px;
-  z-index: 3;
+.glass-page-tab--active,
+.glass-page-tab--active:hover,
+.glass-page-tab--active:focus-visible,
+.glass-tab--active,
+.glass-tab--active:hover,
+.glass-tab--active:focus-visible {
+  color: var(--color-accent, #e85d04);
+  font-weight: 800;
 }
 
-.glass-page-tab--active {
-  z-index: 2;
-  color: var(--color-text);
-  background: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, #f7f8fb 100%);
-  border-color: var(--glass-tab-accent);
-  border-bottom: none;
-  margin-bottom: calc(-1 * var(--glass-tab-line-width));
-  padding-bottom: calc(0.6rem + var(--glass-tab-line-width));
-  transform: translateY(0);
-  box-shadow:
-    0 var(--glass-tab-line-width) 0 0 var(--glass-tab-surface),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 6px 16px rgba(15, 23, 42, 0.1);
-}
-
-.glass-page-tab--active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--glass-tab-line-width);
-  background: var(--glass-tab-surface);
-  pointer-events: none;
-}
-
-.glass-page-tab--active .bi {
-  opacity: 1;
-  color: var(--color-accent);
-}
-
-.glass-page-tab:disabled {
+.glass-page-tab:disabled,
+.glass-tab:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* Tabs sit on a content panel — orange line = panel top edge */
+.glass-page-tabs--compact {
+  min-height: 2.75rem;
+  padding: 0.22rem;
+  border-radius: 1.4rem;
+}
+
+.glass-page-tabs--compact .glass-page-tab {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 1.15rem;
+  font-size: 0.85rem;
+}
+
+.glass-page-tabs--compact .glass-page-tabs__lens {
+  border-radius: 1.15rem;
+}
+
 .glass-page-tabs--attached {
-  z-index: 2;
-  margin-bottom: 0;
+  margin-bottom: 0.65rem;
 }
 
 .glass-page-panel {
   position: relative;
-  z-index: 1;
   flex: 1 1 auto;
   min-height: 0;
   background: var(--glass-tab-surface, #ffffff);
   border: 1px solid color-mix(in srgb, var(--color-border-strong) 65%, transparent);
-  border-top: none;
-  border-radius: 0 0 var(--radius-lg, 16px) var(--radius-lg, 16px);
+  border-radius: var(--radius-lg, 16px);
   box-shadow:
     0 10px 28px rgba(15, 23, 42, 0.07),
     0 2px 6px rgba(15, 23, 42, 0.04);
   overflow: hidden;
 }
 
-.glass-page-tabs--compact {
-  padding-top: 0.15rem;
-  gap: 0.18rem;
-  --glass-tab-radius: 10px;
-}
-
-.glass-page-tabs--compact .glass-page-tab {
-  min-height: 2.1rem;
-  padding: 0.4rem 0.95rem 0.42rem;
-  font-size: var(--text-xs, 0.8rem);
-  transform: translateY(2px);
-}
-
-.glass-page-tabs--compact .glass-page-tab--active {
-  padding-bottom: calc(0.45rem + var(--glass-tab-line-width));
-  transform: translateY(0);
-}
-
-@media (max-width: 768px) {
-  .glass-page-tab {
-    min-height: 2.25rem;
-    padding: 0.45rem 0.95rem 0.48rem;
-  }
-
-  .glass-page-tab--active {
-    padding-bottom: calc(0.5rem + var(--glass-tab-line-width));
-  }
-}
-
-html.dark .glass-page-tabs,
-html.dark .glass-tabs {
+html[data-theme='dark'] .glass-page-tabs,
+html[data-theme='dark'] .glass-tabs {
   --glass-tab-surface: #1c2430;
-  --glass-tab-idle: #2a3340;
-  --glass-tab-idle-hover: #323c4c;
 }
 
-html.dark .glass-page-panel {
-  background: var(--glass-tab-surface);
+html[data-theme='dark'] .glass-page-tabs::before,
+html[data-theme='dark'] .glass-tabs::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 48%);
+}
+
+html[data-theme='dark'] .glass-page-tabs__lens-glass,
+html[data-theme='dark'] .glass-tab--active::before,
+html[data-theme='dark'] .glass-page-tabs:not(.glass-page-tabs--lens) .glass-page-tab--active::before {
+  background: color-mix(in srgb, #fff 22%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme='dark'] .glass-page-panel {
+  background: var(--glass-tab-surface, #1c2430);
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* Legacy aliases */
-.glass-tabs {
-  --glass-tab-radius: 12px;
-  --glass-tab-surface: #ffffff;
-  --glass-tab-idle: #dfe4ec;
-  --glass-tab-idle-hover: #edf0f5;
-  --glass-tab-accent: var(--color-accent);
-  --glass-tab-line-width: 2px;
-
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.28rem;
-  padding: 0.2rem 0.15rem var(--glass-tab-line-width);
-  margin-bottom: 0.65rem;
-  border: none;
-  background: transparent;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.glass-tabs::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--glass-tab-line-width);
-  background: var(--glass-tab-accent);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.glass-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.glass-tab {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  min-height: 2.45rem;
-  margin: 0;
-  padding: 0.55rem 1.2rem 0.55rem;
-  border: var(--glass-tab-line-width) solid color-mix(in srgb, var(--color-border-strong) 55%, transparent);
-  border-bottom: none;
-  border-radius: var(--glass-tab-radius) var(--glass-tab-radius) 0 0;
-  background: var(--glass-tab-idle);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm, 0.875rem);
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.glass-tab:hover {
-  color: var(--color-text);
-  background: var(--glass-tab-idle-hover);
-}
-
-.glass-tab--active {
-  z-index: 2;
-  color: var(--color-text);
-  background: #ffffff;
-  border-color: var(--glass-tab-accent);
-  border-bottom: none;
-  margin-bottom: calc(-1 * var(--glass-tab-line-width));
-  padding-bottom: calc(0.6rem + var(--glass-tab-line-width));
-  transform: translateY(0);
-  box-shadow:
-    0 var(--glass-tab-line-width) 0 0 var(--glass-tab-surface),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 6px 16px rgba(15, 23, 42, 0.1);
-}
-
-.glass-tab--active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--glass-tab-line-width);
-  background: var(--glass-tab-surface);
-  pointer-events: none;
+@media (prefers-reduced-motion: reduce) {
+  .glass-page-tabs__lens,
+  .glass-page-tabs__lens-glass {
+    transition: none;
+  }
 }
