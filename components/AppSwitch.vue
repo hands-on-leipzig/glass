@@ -1,6 +1,9 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import AppSwitchMark from './AppSwitchMark.vue'
+import { listenForShell, navigateShell } from '../shell/embed.js'
+
+listenForShell()
 
 const props = defineProps({
   apps: { type: Array, default: () => [] },
@@ -65,10 +68,21 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', placeMenu)
 })
 
+function absoluteHref(href) {
+  try {
+    return new URL(href, window.location.href).href
+  } catch {
+    return ''
+  }
+}
+
 function choose(app, event) {
   if (app.current || app.internal) event.preventDefault()
   close()
   if (!app.current && app.internal) emit('select', app)
+  if (!app.current && !app.internal && app.href && navigateShell(absoluteHref(app.href))) {
+    event.preventDefault()
+  }
 }
 </script>
 

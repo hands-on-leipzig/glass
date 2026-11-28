@@ -75,6 +75,19 @@ toggleTheme()
 
 Storage key: `hands-on-theme` (migriert automatisch von Joins altem `node-theme`).
 
+### Shell-PWA
+
+`@hands-on/glass/shell` hört auf `hello` von `https://handson.tools`. `AppSwitch` schickt den Wechsel dann an den Rahmen, statt die iframe-Seite zu verlassen. `shellPlacement(map, feature)` ist `local`, solange die Seite nicht eingebettet ist.
+
+```js
+import { listenForShell, shellPlacement, openExternal, notifyShell } from '@hands-on/glass/shell'
+
+listenForShell()
+if (shellPlacement({ 'plan.generator': 'external' }, 'plan.generator') === 'external') {
+  openExternal('https://flow.hands-on-technology.org/plan')
+}
+```
+
 ### 4. Fonts
 
 Vite bundelt Fonts automatisch aus dem CSS (`url('../fonts/...')`).
