@@ -225,6 +225,10 @@ function onSheetTouchStart(event, { fromHandle = false } = {}) {
   }
 }
 
+function sheetScrollEl() {
+  return sidebarEl.value?.querySelector?.('.glass-sidebar__sheet-scroll') || null
+}
+
 function onSheetTouchMove(event) {
   if (!props.open || !isMobileSheetMode()) return
   const touch = event.changedTouches?.[0] || event.touches?.[0]
@@ -234,9 +238,8 @@ function onSheetTouchMove(event) {
 
   if (!sheetDragActive) {
     if (sheetIgnoreScroll) {
-      // Only start drag when pulling down from the top of the scrollable sheet.
-      const nav = sidebarEl.value?.querySelector?.('.glass-sidebar__nav')
-      const scrollTop = nav ? nav.scrollTop : 0
+      // Pull-to-dismiss only from the top. The sheet body scrolls, not the nav.
+      const scrollTop = sheetScrollEl()?.scrollTop ?? 0
       if (dy < 8 || Math.abs(dx) > Math.abs(dy) || scrollTop > 0) return
     }
     if (dy < 8) return
@@ -345,39 +348,41 @@ const sheetStyle = computed(() => {
         <span class="glass-sidebar__sheet-handle-bar" aria-hidden="true" />
       </button>
 
-      <div class="glass-sidebar__brand-row">
-        <div class="glass-sidebar__brand-slot">
-          <slot name="brand" />
+      <div class="glass-sidebar__sheet-scroll">
+        <div class="glass-sidebar__brand-row">
+          <div class="glass-sidebar__brand-slot">
+            <slot name="brand" />
+          </div>
+          <button
+            type="button"
+            class="glass-sidebar__collapse-toggle no-touch-min"
+            :aria-label="isCollapsed ? expandAriaLabel : collapseAriaLabel"
+            :aria-pressed="isCollapsed"
+            :title="isCollapsed ? expandAriaLabel : collapseAriaLabel"
+            @click="toggleCollapsed"
+          >
+            <i
+              class="bi"
+              :class="isCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'"
+              aria-hidden="true"
+            />
+          </button>
         </div>
-        <button
-          type="button"
-          class="glass-sidebar__collapse-toggle no-touch-min"
-          :aria-label="isCollapsed ? expandAriaLabel : collapseAriaLabel"
-          :aria-pressed="isCollapsed"
-          :title="isCollapsed ? expandAriaLabel : collapseAriaLabel"
-          @click="toggleCollapsed"
+
+        <div
+          v-if="$slots['nav-pinned']"
+          class="glass-sidebar__nav-pinned"
         >
-          <i
-            class="bi"
-            :class="isCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'"
-            aria-hidden="true"
-          />
-        </button>
-      </div>
+          <slot name="nav-pinned" :collapsed="isCollapsed" />
+        </div>
 
-      <div
-        v-if="$slots['nav-pinned']"
-        class="glass-sidebar__nav-pinned"
-      >
-        <slot name="nav-pinned" :collapsed="isCollapsed" />
-      </div>
+        <nav class="glass-sidebar__nav">
+          <slot name="nav" :collapsed="isCollapsed" />
+        </nav>
 
-      <nav class="glass-sidebar__nav">
-        <slot name="nav" :collapsed="isCollapsed" />
-      </nav>
-
-      <div class="glass-sidebar__lower">
-        <slot name="lower" :collapsed="isCollapsed" />
+        <div class="glass-sidebar__lower">
+          <slot name="lower" :collapsed="isCollapsed" />
+        </div>
       </div>
     </aside>
 

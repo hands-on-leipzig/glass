@@ -252,6 +252,11 @@ html[data-theme='dark'] .glass-app__tab-bubble-lens {
   transition: width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Desktop: children stay flex items of the sidebar (nav scrolls, footer stays put). */
+.glass-sidebar__sheet-scroll {
+  display: contents;
+}
+
 .glass-sidebar__brand-row {
   display: flex;
   align-items: flex-start;
@@ -1221,9 +1226,7 @@ html[data-theme='dark'] .glass-app__tab-bubble-lens {
     border-bottom: none;
     border-top: 1px solid var(--liquid-border);
     padding: 0 0 env(safe-area-inset-bottom, 0px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    touch-action: pan-y;
+    overflow: hidden;
     background: color-mix(in srgb, var(--orbit-base, #e8ebf0) 86%, #fff);
     box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.16);
   }
@@ -1238,6 +1241,19 @@ html[data-theme='dark'] .glass-app__tab-bubble-lens {
 
   .glass-app--mobile-tabs .glass-sidebar--dragging {
     transition: none;
+  }
+
+  .glass-app--mobile-tabs .glass-sidebar__sheet-scroll {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    /* Leave the grab handle and the home-indicator padding outside the scroller. */
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 3.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
 
   .glass-app--mobile-tabs .glass-sidebar__sheet-handle {
@@ -1533,6 +1549,10 @@ html[data-theme='dark'] .glass-app__tab-bubble-lens {
 
   .glass-app--mobile-tabs .glass-sidebar {
     height: min(92dvh, 100%);
+  }
+
+  .glass-app--mobile-tabs .glass-sidebar__sheet-scroll {
+    max-height: calc(92dvh - env(safe-area-inset-bottom, 0px) - 3.5rem);
   }
 }
 

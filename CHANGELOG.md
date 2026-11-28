@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+Mobile „Mehr“ sheet scrolls inside its own body. Pull-down to close only starts when that body is already at the top, so a long menu can be scrolled.
+
 Content patterns move from FLOW into Glass, unchanged look. New story page **Elemente** shows them next to page tabs, fields and brand text.
 
 - `button.glass-list__item` ist eine ganze Listenzeile als Schaltfläche; `aria-pressed` markiert die gewählte Zeile
+- App-Start: `.glass-hero` für den großen Jetzt-Block, `.glass-tile-grid` für Kacheln, `.glass-day-stack` für den Abstand dazwischen
 - `styles/content.css` (`@hands-on/glass/styles/content.css`): `.glass-card` (+ `__title`, `__heading`), `.glass-stack-card`, `.glass-surface(-lg)`, `.glass-chip`, `.glass-row-item`, `.glass-list`, `.glass-table-row--*`, `.glass-settings-*`, `.glass-panel-header`, `.glass-alert-warning` / `-error`, `.glass-scrim`, `.glass-modal(-lg, -header, -footer)`, `.glass-dropdown`, `.glass-program-pill`, `.glass-dropzone`
 - Not in `styles.css`: import it before the app's own CSS so app rules keep winning at the same specificity
 - `.glass-filter-chip` (from FLOW's Helfer:innen filters): toggle a filter or pick one option; `--active`, `__logo`, `__icon`, `__label`, `__count`, `__dot`

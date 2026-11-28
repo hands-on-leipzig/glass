@@ -46,6 +46,73 @@
   line-height: 1.35;
 }
 
+/* App home: large “now” block and a grid of tappable tiles. */
+.glass-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 1.35rem 1.2rem 1.2rem;
+  border-radius: 1.6rem;
+}
+
+.glass-hero__kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+}
+
+.glass-hero__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  color: var(--color-text);
+}
+
+.glass-hero__meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.glass-hero .glass-btn-accent {
+  margin-top: 1.05rem;
+}
+
+.glass-tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.glass-tile-grid .glass-stack-card {
+  min-height: 6.75rem;
+  justify-content: flex-end;
+}
+
+button.glass-stack-card {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.glass-day-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.glass-day-stack[hidden] {
+  display: none !important;
+}
+
 /* Multi-line cards (rooms, etc.) — not a single horizontal row */
 .glass-stack-card {
   display: flex;
