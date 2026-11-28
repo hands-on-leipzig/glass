@@ -165,6 +165,29 @@
   border-bottom: none;
 }
 
+button.glass-list__item {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.glass-list__item:last-child {
+  border-bottom: none;
+}
+
+button.glass-list__item[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
 .glass-list__item:hover {
   background: var(--color-bg-hover);
 }
