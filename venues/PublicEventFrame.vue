@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import GlassBack from '../components/GlassBack.vue'
 import { publicEventEmbedSrc } from './publicEventUrl.js'
 import {
   isPublicEventSsoRequest,
@@ -70,10 +71,7 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
 <template>
   <div class="public-event-frame">
     <header v-if="bar" class="public-event-frame__bar">
-      <button type="button" class="public-event-frame__back" @click="emit('back')">
-        <i class="bi bi-arrow-left" aria-hidden="true" />
-        {{ t('venues.backToOverview') }}
-      </button>
+      <GlassBack :label="t('venues.backToOverview')" @click="emit('back')" />
       <span v-if="title" class="public-event-frame__title">{{ title }}</span>
     </header>
     <iframe
@@ -107,23 +105,6 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
   flex-shrink: 0;
   padding: 0.65rem 1rem;
   border-bottom: 1px solid var(--color-border, var(--liquid-border));
-}
-.public-event-frame__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0.35rem 0.15rem;
-  border: none;
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-}
-.public-event-frame__back:hover {
-  color: var(--color-accent);
 }
 .public-event-frame__title {
   min-width: 0;

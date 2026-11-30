@@ -111,7 +111,7 @@ Das Script `scripts/copy-fonts.mjs` kopiert nach `./public/font/` relativ zum Ap
 | `styles/globals.css` | links, buttons, media defaults |
 | `styles/liquid-surface.css` | `.liquid-surface`, `.liquid-surface-scope`, controls |
 | `styles/field.css` | `.glass-input`, `.glass-field`, field stacks/rows |
-| `styles/button.css` | `.glass-btn-accent`, `--secondary`, `--text`, `--warn`, `--danger`, `--icon`, `.venues-view-btn` |
+| `styles/button.css` | `.glass-btn-accent`, `--secondary`, `--text`, `--warn`, `--danger`, `--icon`, `.glass-back`, `.venues-view-btn` |
 | `styles/page-tabs.css` | Level-3 page tabs for `PageTabs` (`.glass-page-tabs`) |
 | `styles/content.css` | Content patterns: cards, surfaces, lists, settings rows, alerts, modal, dropdown, dropzone, program pill, info chip, filter chips. **Not in `styles.css`** — import it before the app's own CSS |
 | `styles/segment.css` | Value switch Ja / Nein / ? (`.glass-segment`, `.glass-segment__btn`, `--active`); not for navigation |
@@ -119,7 +119,7 @@ Das Script `scripts/copy-fonts.mjs` kopiert nach `./public/font/` relativ zum Ap
 
 ### Buttons
 
-Filled CTAs: Accent (brand orange), Warn (gold), Danger (red) — same size, press-in without scale. Secondary is the default glass button. Text is quiet (no fill). Icon is borderless; `.glass-btn-icon--danger` for trash.
+Filled CTAs: Accent (brand orange), Warn (gold), Danger (red) — same size, press-in without scale. Secondary is the default glass button. Text is quiet (no fill). Icon is borderless; `.glass-btn-icon--danger` for trash. `.glass-back` (`@hands-on/glass/back`) is the round arrow for one level up; the destination stays in `label`, not as visible text.
 
 ```html
 <button type="button" class="glass-btn-accent">
@@ -128,6 +128,7 @@ Filled CTAs: Accent (brand orange), Warn (gold), Danger (red) — same size, pre
 </button>
 <button type="button" class="glass-btn-secondary">Abbrechen</button>
 <button type="button" class="glass-btn-text"><i class="bi bi-arrow-left" aria-hidden="true"></i> Zurück</button>
+<button type="button" class="glass-back" aria-label="Zurück"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
 <button type="button" class="glass-btn-warn">Trotzdem verlassen</button>
 <button type="button" class="glass-btn-danger">Löschen</button>
 <button type="button" class="glass-btn-icon" aria-label="Bearbeiten"><i class="bi bi-pencil"></i></button>

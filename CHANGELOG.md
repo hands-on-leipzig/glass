@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Round back control, the JOIN venues arrow: `.glass-back` and `@hands-on/glass/back` (`GlassBack`). Icon only; the destination is the `label` (tooltip and screen reader). Text buttons stay `glass-btn-text` when the word belongs on the button.
+
 Mobile „Mehr“ sheet scrolls inside its own body. Pull-down to close only starts when that body is already at the top, so a long menu can be scrolled.
 
 Content patterns move from FLOW into Glass, unchanged look. New story page **Elemente** shows them next to page tabs, fields and brand text.

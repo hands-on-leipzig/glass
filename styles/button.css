@@ -283,6 +283,43 @@
   display: block;
 }
 
+/* Round back — one level up, icon only. Label is aria/tooltip, not visible text. */
+.glass-back {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color-text-muted) 10%, transparent);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-back:hover,
+.glass-back:focus-visible {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+  outline: none;
+}
+
+.glass-back .bi {
+  font-size: 1.15rem;
+  line-height: 1;
+  display: block;
+}
+
 /* Venues view chips — one of the three shared toggle looks */
 .venues-view-btn {
   display: inline-flex;
