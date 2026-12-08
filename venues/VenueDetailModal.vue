@@ -129,10 +129,6 @@ useModalDismiss(() => props.show, {
                 <i aria-hidden="true" class="bi bi-people"/>
                 {{ capacityText }}
               </p>
-              <p v-if="qualificationText" class="venue-detail-meta">
-                <i aria-hidden="true" class="bi bi-trophy"/>
-                {{ qualificationText }}
-              </p>
 
               <slot name="extra" :venue="venue" />
 
@@ -162,6 +158,13 @@ useModalDismiss(() => props.show, {
                   </p>
                   <p v-if="c.infos" class="venue-detail-text venue-detail-contact-infos">{{ c.infos }}</p>
                 </div>
+              </section>
+
+              <section v-if="qualificationText" class="venue-detail-block">
+                <h3 class="venue-detail-block-title">
+                  {{ t('venues.detailQualification') }}
+                </h3>
+                <p class="venue-detail-text">{{ qualificationText }}</p>
               </section>
 
               <p v-if="!contacts.length && !venue.location && !venue.supportInfo" class="venue-detail-text-muted">

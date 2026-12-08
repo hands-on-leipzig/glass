@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Austragungsorte-Liste: das Land steht als eigene Spalte zwischen Datum und Name (`showCountry`), statt hinten bei der Teamzahl. Die Quali-Plätze stehen nicht mehr in der Zeile, sondern im Detail bei den Kontaktdaten (`VenueDetailModal`, neuer Text `venues.detailQualification`).
+
 Round back control, the JOIN venues arrow: `.glass-back` and `@hands-on/glass/back` (`GlassBack`). Icon only; the destination is the `label` (tooltip and screen reader). Text buttons stay `glass-btn-text` when the word belongs on the button.
 
 Mobile „Mehr“ sheet scrolls inside its own body. Pull-down to close only starts when that body is already at the top, so a long menu can be scrolled.

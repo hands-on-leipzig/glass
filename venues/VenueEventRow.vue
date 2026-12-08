@@ -7,7 +7,6 @@ import {
   venueCapacityLabel,
   venueDisplayName,
   venueProgramKey,
-  venueQualificationLabel,
 } from './venueFilters.js'
 
 const props = defineProps({
@@ -40,7 +39,6 @@ const chipStyle = computed(() => ({
   '--chip-color': OFFER_COLORS[programKey.value] || OFFER_COLORS.other,
 }))
 const capacity = computed(() => venueCapacityLabel(props.venue, t))
-const qualification = computed(() => venueQualificationLabel(props.venue, t, locale.value))
 const countryCode = computed(() => String(props.venue.country || '').toUpperCase())
 </script>
 
@@ -51,6 +49,7 @@ const countryCode = computed(() => String(props.venue.country || '').toUpperCase
       :href="href || undefined"
       :type="href ? undefined : 'button'"
       class="venue-row__hit"
+      :class="{ 'venue-row__hit--country': showCountry }"
       @click="onClick"
     >
       <time class="venue-row__date" :datetime="venue.date || undefined">
@@ -61,11 +60,12 @@ const countryCode = computed(() => String(props.venue.country || '').toUpperCase
         </template>
         <i v-else class="bi bi-calendar-x venue-row__date-empty" aria-hidden="true" />
       </time>
+      <span v-if="showCountry" class="venue-row__country">
+        <span v-if="countryCode" class="venue-row__code">{{ countryCode }}</span>
+      </span>
       <span class="venue-row__name">{{ name }}</span>
       <span class="venue-row__meta">
-        <span v-if="showCountry && countryCode" class="venue-row__code">{{ countryCode }}</span>
         <span v-if="capacity">{{ capacity }}</span>
-        <span v-if="qualification">{{ qualification }}</span>
         <span v-if="venue.program === 'future5'">{{ t('venues.futureTrack5') }}</span>
       </span>
       <span
@@ -82,12 +82,15 @@ const countryCode = computed(() => String(props.venue.country || '').toUpperCase
 
 <style scoped>
 .venue-row {
+  --venue-row-date: 3.4rem;
+  --venue-row-country: 2.4rem;
+  --venue-row-gap: 1rem;
   width: 100%;
 }
 .venue-row:hover {
   background: var(--color-bg-muted);
 }
-/* One real grid per row: date | name (grows to fill the space) | meta | chip. Because name
+/* One real grid per row: date | country | name (grows to fill the space) | meta | chip. Because name
    is the only flexible (1fr) track, meta and chip always land flush against the row's right
    edge — no extra alignment tricks needed, and the name gets whatever width is left over
    instead of being force-truncated. */
@@ -99,14 +102,17 @@ const countryCode = computed(() => String(props.venue.country || '').toUpperCase
   border-radius: 0;
   background: transparent;
   display: grid;
-  grid-template-columns: 3.4rem minmax(0, 1fr) minmax(0, auto) auto;
+  grid-template-columns: var(--venue-row-date) minmax(0, 1fr) minmax(0, auto) auto;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem var(--venue-row-gap);
   text-align: left;
   color: inherit;
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+}
+.venue-row__hit--country {
+  grid-template-columns: var(--venue-row-date) var(--venue-row-country) minmax(0, 1fr) minmax(0, auto) auto;
 }
 .venue-row:not(:has(.venue-row__extra > *)) .venue-row__hit {
   padding-bottom: 0.85rem;
@@ -149,6 +155,10 @@ const countryCode = computed(() => String(props.venue.country || '').toUpperCase
 .venue-row__date-empty {
   font-size: 1.1rem;
   color: var(--color-text-muted);
+}
+.venue-row__country {
+  display: flex;
+  justify-content: center;
 }
 .venue-row__name {
   min-width: 0;
@@ -200,15 +210,33 @@ const countryCode = computed(() => String(props.venue.country || '').toUpperCase
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
-  padding: 0 1rem 0.85rem calc(3.4rem + 2rem);
+  padding: 0 1rem 0.85rem calc(1rem + var(--venue-row-date) + var(--venue-row-gap));
+}
+.venue-row:has(.venue-row__hit--country) .venue-row__extra {
+  padding-left: calc(1rem + var(--venue-row-date) + var(--venue-row-country) + 2 * var(--venue-row-gap));
 }
 @media (max-width: 720px) {
-  /* Not enough width for 4 side-by-side columns: date stays a sidebar spanning the stacked
-     name / chip / meta rows next to it. */
+  /* Not enough width for side-by-side columns: date stays a sidebar spanning the stacked
+     name / chip / meta rows next to it; the country code stays in front of the name. */
   .venue-row__hit {
-    grid-template-columns: 3.4rem minmax(0, 1fr);
+    grid-template-columns: var(--venue-row-date) minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     row-gap: 0.3rem;
+  }
+  .venue-row__hit--country {
+    grid-template-columns: var(--venue-row-date) auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+  }
+  .venue-row__hit--country .venue-row__country {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .venue-row__hit--country .venue-row__name {
+    grid-column: 3;
+  }
+  .venue-row__hit--country .venue-row__chip,
+  .venue-row__hit--country .venue-row__meta {
+    grid-column: 2 / span 2;
   }
   .venue-row__date {
     grid-column: 1;
