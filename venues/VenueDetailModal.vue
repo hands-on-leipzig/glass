@@ -17,6 +17,12 @@ import {
 const props = defineProps({
   show: {type: Boolean, default: false},
   venue: {type: Object, default: null},
+  /** FLOW's `/geocode` URL for the map pin; see VenueDetailMap. */
+  geocodeUrl: {type: String, default: ''},
+  /** Address popup above the map pin. */
+  mapPopup: {type: Boolean, default: false},
+  /** ⋮ menu on the map (Google Maps, copy, share). */
+  mapMenu: {type: Boolean, default: true},
 })
 const emit = defineEmits(['close'])
 
@@ -109,6 +115,10 @@ useModalDismiss(() => props.show, {
                 :address="venue.address || ''"
                 :zip="venue.zip || ''"
                 :country="venue.country || ''"
+                :geocode-url="geocodeUrl"
+                :popup="mapPopup"
+                :menu="mapMenu"
+                :title="title"
                 :pin-color="OFFER_COLORS[programKey] || OFFER_COLORS.other"
               />
             </div>

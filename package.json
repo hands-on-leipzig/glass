@@ -37,6 +37,7 @@
     "./back": "./components/GlassBack.vue",
     "./venues": "./venues/index.js",
     "./venues/sso": "./venues/publicEventSso.js",
+    "./venues/map": "./venues/VenueDetailMap.vue",
     "./shell": "./shell/embed.js",
     "./documents": "./documents/index.js",
     "./brand": "./brand/index.js",
