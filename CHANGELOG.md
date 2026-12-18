@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Austragungsort-Karte: der Pin kommt aus FLOWs `/geocode` statt aus einer Nominatim-Suche im Browser (`geocodeUrl` an `VenuesCatalog` bzw. `VenueDetailMap`; ohne URL bleibt die gespeicherte PLZ-Mitte). FLOW prüft, dass der Treffer die gesuchte PLZ trägt, so landet „Gebäude C-18, 24149 Kiel“ nicht mehr in Elsfleth. Neu an der Karte: ⋮-Menü (Google/Apple Maps, OpenStreetMap, Koordinaten oder Adresse kopieren, Teilen; `mapMenu`, Slot `menu` für eigene Einträge) und ein Adress-Popup am Pin (`mapPopup`, aus). Die Karte braucht kein `vue-i18n` mehr und ist einzeln importierbar: `@hands-on/glass/venues/map`.
+
 Austragungsorte-Liste: das Land steht als eigene Spalte zwischen Datum und Name (`showCountry`), statt hinten bei der Teamzahl. Die Quali-Plätze stehen nicht mehr in der Zeile, sondern im Detail bei den Kontaktdaten (`VenueDetailModal`, neuer Text `venues.detailQualification`).
 
 Round back control, the JOIN venues arrow: `.glass-back` and `@hands-on/glass/back` (`GlassBack`). Icon only; the destination is the `label` (tooltip and screen reader). Text buttons stay `glass-btn-text` when the word belongs on the button.

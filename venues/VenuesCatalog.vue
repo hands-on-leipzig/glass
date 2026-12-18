@@ -21,6 +21,15 @@ const props = defineProps({
   stateKey: { type: String, default: '' },
   /** `(venue) => string` detail URL per row; rows without one stay buttons. */
   eventHref: { type: Function, default: null },
+  /**
+   * FLOW's geocoding endpoint (`{VITE_FLOW_API_URL}/geocode`). The detail map then places
+   * the pin at the street address instead of the stored postal-code centre.
+   */
+  geocodeUrl: { type: String, default: '' },
+  /** Address popup above the pin in the detail map. */
+  mapPopup: { type: Boolean, default: false },
+  /** ⋮ menu in the detail map (Google Maps, copy, share). */
+  mapMenu: { type: Boolean, default: true },
 })
 
 const emit = defineEmits(['select', 'close'])
@@ -280,6 +289,9 @@ function onMapVenueSelect(venue) {
     <VenueDetailModal
       :show="!!selectedVenue"
       :venue="selectedVenue"
+      :geocode-url="geocodeUrl"
+      :map-popup="mapPopup"
+      :map-menu="mapMenu"
       @close="emit('close')"
     >
       <template #extra="slotProps">
